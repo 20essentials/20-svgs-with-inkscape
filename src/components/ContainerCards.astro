@@ -1,0 +1,287 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'Multiply Blend',
+    repo: 'https://github.com/20essentials/project-1027',
+    web: 'https://20essentials.github.io/project-1027/',
+    localImage: '/assets/project-1027.avif',
+    id: '001'
+  },
+  {
+    title: 'Calendar',
+    repo: 'https://github.com/20essentials/project-1016',
+    web: 'https://20essentials.github.io/project-1016/',
+    localImage: '/assets/project-1016.avif',
+    id: '002'
+  },
+  {
+    title: 'Abstract',
+    repo: 'https://github.com/20essentials/project-000-964',
+    web: 'https://20essentials.github.io/project-000-964/',
+    localImage: '/assets/n964.avif',
+    id: '003'
+  },
+  {
+    title: 'TextDash JavaScript',
+    repo: 'https://github.com/20essentials/project-000-966',
+    web: 'https://20essentials.github.io/project-000-966/',
+    localImage: '/assets/n966.avif',
+    id: '004'
+  },
+  {
+    title: 'Borde Discontinuo',
+    repo: 'https://github.com/20essentials/project-000-971',
+    web: 'https://20essentials.github.io/project-000-971/',
+    localImage: '/assets/n971.avif',
+    id: '005'
+  },
+  {
+    title: 'Entrelazado',
+    repo: 'https://github.com/20essentials/project-000-999',
+    web: 'https://20essentials.github.io/project-000-999/',
+    localImage: '/assets/n999.avif',
+    id: '006'
+  },
+  {
+    title: 'Mask',
+    repo: 'https://github.com/20essentials/project-1001',
+    web: 'https://20essentials.github.io/project-1001/',
+    localImage: '/assets/project-1001.avif',
+    id: '007'
+  },
+  {
+    title: 'Salvation',
+    repo: 'https://github.com/20essentials/project-000-965',
+    web: 'https://20essentials.github.io/project-000-965/',
+    localImage: '/assets/n965.avif',
+    id: '008'
+  },
+  {
+    title: 'Landas',
+    repo: 'https://github.com/20essentials/project-1019',
+    web: 'https://20essentials.github.io/project-1019/',
+    localImage: '/assets/project-1019.avif',
+    id: '009'
+  },
+  {
+    title: 'Fondal',
+    repo: 'https://github.com/20essentials/project-000-978',
+    web: 'https://20essentials.github.io/project-000-978/',
+    localImage: '/assets/n978.avif',
+    id: '010'
+  },
+  {
+    title: 'Tuplas',
+    repo: 'https://github.com/20essentials/project-1021',
+    web: 'https://20essentials.github.io/project-1021/',
+    localImage: '/assets/project-1021.avif',
+    id: '011'
+  },
+  {
+    title: 'Limbo',
+    repo: 'https://github.com/20essentials/project-1022',
+    web: 'https://20essentials.github.io/project-1022/',
+    localImage: '/assets/project-1022.avif',
+    id: '012'
+  },
+  {
+    title: 'Ojales',
+    repo: 'https://github.com/20essentials/project-1023',
+    web: 'https://20essentials.github.io/project-1023/',
+    localImage: '/assets/project-1023.avif',
+    id: '013'
+  },
+  {
+    title: 'Texto Fluido',
+    repo: 'https://github.com/20essentials/project-1024',
+    web: 'https://20essentials.github.io/project-1024/',
+    localImage: '/assets/project-1024.avif',
+    id: '014'
+  },
+  {
+    title: 'MultiFex',
+    repo: 'https://github.com/20essentials/project-1065',
+    web: 'https://20essentials.github.io/project-1065/',
+    localImage: '/assets/project-1065.avif',
+    id: '015'
+  },
+  {
+    title: 'Patron',
+    repo: 'https://github.com/20essentials/project-1066',
+    web: 'https://20essentials.github.io/project-1066/',
+    localImage: '/assets/project-1066.avif',
+    id: '016'
+  },
+  {
+    title: 'Serpenting',
+    repo: 'https://github.com/20essentials/project-1067',
+    web: 'https://20essentials.github.io/project-1067/',
+    localImage: '/assets/project-1067.avif',
+    id: '017'
+  },
+  {
+    title: 'Rend',
+    repo: 'https://github.com/20essentials/project-1020',
+    web: 'https://20essentials.github.io/project-1020/',
+    localImage: '/assets/project-1020.avif',
+    id: '018'
+  },
+  {
+    title: 'Button Plint',
+    repo: 'https://github.com/20essentials/project-000-970',
+    web: 'https://20essentials.github.io/project-000-970/',
+    localImage: '/assets/n970.avif',
+    id: '019'
+  },
+  {
+    title: 'Dashi',
+    repo: 'https://github.com/20essentials/project-000-967',
+    web: 'https://20essentials.github.io/project-000-967/',
+    localImage: '/assets/n967.avif',
+    id: '020'
+  }
+];
+---
+
+<section class='layer1'>
+  {
+    arrayCards.map(({ id, localImage, repo, title, web }, i) => (
+      <img
+        data-url-repo={repo}
+        class='am-your-img'
+        draggable='false'
+        src={baseUrl(localImage)}
+        alt={title}
+      />
+    ))
+  }
+</section>
+
+<section class='layer2 escondido'>
+  <aside class='container-img'>
+    <img
+      draggable='false'
+      class='am-your-img'
+      src={baseUrl(arrayCards[0].localImage)}
+      alt={arrayCards[0].title}
+    />
+  </aside>
+</section>
+
+<script>
+  import { $ } from '@/utils/functions';
+  import gsap from 'gsap';
+  import Flip from 'gsap/Flip';
+  gsap.registerPlugin(Flip);
+  let activeElement: null | HTMLElement = null;
+  const $Layer2 = $('.layer2');
+
+  function hiddenLayer2() {
+    if (!activeElement) return;
+    const initialState = Flip.getState($Layer2);
+    const $Layer2Img = $Layer2?.querySelector('img') as HTMLImageElement;
+    Flip.fit($Layer2, activeElement, { scale: true, fitChild: $Layer2Img });
+
+    Flip.from(initialState, {
+      scale: true,
+      ease: 'power2',
+      toggleClass: 'oscuro',
+      onComplete: () => {
+        $Layer2?.classList.add('escondido');
+      }
+    });
+    activeElement = null;
+  }
+
+  document.addEventListener('click', e => {
+    const target = e.target as HTMLElement;
+    if (target.matches('.am-your-img')) {
+      const currentImgClicked = target as HTMLImageElement;
+      if (target.parentElement?.classList.contains('container-img')) {
+        const a = document.createElement('a');
+        a.href = activeElement?.dataset.urlRepo ?? '/';
+        a.target = '_blank';
+        a.click();
+      }
+      if (activeElement) return hiddenLayer2();
+      const $Layer2Img = $Layer2?.querySelector('img') as HTMLImageElement;
+      Flip.fit($Layer2, currentImgClicked, {
+        scale: true,
+        fitChild: $Layer2Img
+      });
+      const scaledLayerState = Flip.getState($Layer2);
+      $Layer2Img.src = (currentImgClicked as HTMLImageElement).src;
+      $Layer2Img.addEventListener('load', () => {
+        gsap.set($Layer2, { clearProps: true });
+
+        Flip.from(scaledLayerState, {
+          scale: true,
+          ease: 'power2',
+          toggleClass: 'oscuro',
+          onStart: () => {
+            $Layer2?.classList.remove('escondido');
+          }
+        });
+
+        activeElement = currentImgClicked;
+      });
+    }
+    
+    if (target.matches('.layer2')) {
+      if (activeElement) return hiddenLayer2();
+    }
+  });
+</script>
+
+<style>
+  .layer1 {
+    display: grid;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17vmax, 1fr));
+    padding: 2vmax;
+    gap: 2vmax;
+    place-content: center;
+    place-items: center;
+
+    img {
+      min-width: 16vmax;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  .layer2 {
+    height: 100vh;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+    background-color: #0008;
+
+    &.oscuro {
+      background-color: transparent;
+    }
+
+    &.escondido {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .container-img {
+      width: 48vmax;
+      height: 27vmax;
+      aspect-ratio: 16 / 9;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+</style>
