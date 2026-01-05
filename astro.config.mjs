@@ -7,9 +7,9 @@ export default defineConfig({
     assets: 'static'
   },
   //Deploy 20 Projects
-  base: '/20-svgs-with-inkscape/',
-  site: 'https://20essentials.github.io/20-svgs-with-inkscape/'
+  // base: '/20-svgs-with-inkscape/',
+  // site: 'https://20essentials.github.io/20-svgs-with-inkscape/'
 
   //Localhost
-  // site: 'http://localhost:4321/'
+  site: 'http://localhost:4321/'
 });
